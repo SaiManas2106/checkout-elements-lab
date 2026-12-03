@@ -1,0 +1,5 @@
+export type Locale='en'|'sv';
+export const copy={en:{title:'Review your order',pay:'Confirm demo order',busy:'Confirming…',done:'Demo order confirmed',error:'Could not confirm. Retry safely.',terms:'I accept the demo terms'},sv:{title:'Granska din beställning',pay:'Bekräfta demoorder',busy:'Bekräftar…',done:'Demoorder bekräftad',error:'Kunde inte bekräfta. Försök igen.',terms:'Jag godkänner demovillkoren'}};
+export const price=(locale:Locale)=>new Intl.NumberFormat(locale==='sv'?'sv-SE':'en-IE',{style:'currency',currency:locale==='sv'?'SEK':'EUR'}).format(locale==='sv'?249:24.9);
+export function validMessage(e:{origin:string;source:unknown;data:unknown},origin:string,source:unknown):boolean {const d=e.data as Record<string,unknown>|null;return e.origin===origin&&e.source===source&&!!d&&d.type==='checkout:complete'&&typeof d.orderId==='string'&&/^SIM-[a-f0-9-]+$/.test(d.orderId);}
+export function variant(key:string):'A'|'B' {return [...key].reduce((a,c)=>a+c.charCodeAt(0),0)%2===0?'A':'B';}

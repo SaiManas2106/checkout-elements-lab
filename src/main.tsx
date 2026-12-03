@@ -1,0 +1,7 @@
+import React from 'react';import{createRoot,type Root}from'react-dom/client';import{Checkout}from'./ui';import{validMessage,type Locale}from'./domain';
+const root=createRoot(document.getElementById('root')!);root.render(<Checkout/>);
+document.getElementById('language')!.addEventListener('change',e=>root.render(<Checkout key={(e.target as HTMLSelectElement).value} locale={(e.target as HTMLSelectElement).value as Locale}/>));
+class CheckoutElement extends HTMLElement{static observedAttributes=['locale'];root:Root;constructor(){super();this.root=createRoot(this.attachShadow({mode:'open'}));}connectedCallback(){this.render();}attributeChangedCallback(){this.render();}render(){this.root.render(<Checkout key={this.getAttribute('locale')} locale={this.getAttribute('locale')==='sv'?'sv':'en'} onComplete={id=>this.dispatchEvent(new CustomEvent('checkout-complete',{detail:{orderId:id},bubbles:true,composed:true}))}/>);}}
+customElements.define('checkout-element',CheckoutElement);
+const frame=document.getElementById('checkout-frame') as HTMLIFrameElement;window.addEventListener('message',e=>{if(validMessage(e,'http://127.0.0.1:5174',frame.contentWindow))document.getElementById('frame-status')!.textContent='Confirmed '+e.data.orderId;});
+new PerformanceObserver(list=>{for(const entry of list.getEntries())console.info('performance_sample',{type:entry.entryType,duration:entry.duration});}).observe({type:'largest-contentful-paint',buffered:true});

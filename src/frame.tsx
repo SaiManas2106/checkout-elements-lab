@@ -1,0 +1,1 @@
+import React from 'react';import{createRoot}from'react-dom/client';import{Checkout}from'./ui';const parentOrigin=new URLSearchParams(location.search).get('parent');if(parentOrigin==='http://127.0.0.1:5173')createRoot(document.getElementById('root')!).render(<Checkout onComplete={orderId=>window.parent.postMessage({type:'checkout:complete',orderId},parentOrigin)}/>);

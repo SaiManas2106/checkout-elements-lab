@@ -1,6 +1,6 @@
 # Checkout Elements Lab
 
-Personal React/TypeScript/Vite checkout integration prototype. No Kustom code or integration, real payment provider, card data or merchant deployment.
+A company-neutral React/TypeScript/Vite checkout integration prototype. It uses a mock order API and synthetic data, with no real payment processing, card data or merchant deployment.
 
 ## Run
 `npm ci`, `npm run api`, `npm run dev`. For iframe demo also run `npm run dev -- --port 5174`. Open http://127.0.0.1:5173. `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e`.
